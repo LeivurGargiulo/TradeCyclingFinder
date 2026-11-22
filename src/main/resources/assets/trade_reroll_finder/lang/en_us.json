@@ -8,5 +8,12 @@
   "commands.trade_reroll_finder.status.idle": "Not searching.",
   "commands.trade_reroll_finder.status.searching": "Searching for %s %s (%s rerolls so far)",
   "trade_reroll_finder.actionbar.status": "Rerolling trades... (%s tries)",
-  "trade_reroll_finder.actionbar.found": "Found it!"
+  "trade_reroll_finder.actionbar.found": "Found it!",
+  "gui.trade_reroll_finder.title": "Trade Reroll Finder",
+  "gui.trade_reroll_finder.level": "Level:",
+  "gui.trade_reroll_finder.max-price": "Max price:",
+  "gui.trade_reroll_finder.start": "Start search",
+  "gui.trade_reroll_finder.stop": "Stop",
+  "gui.trade_reroll_finder.button.stop": "Stop rerolling",
+  "gui.trade_reroll_finder.button.open": "Search for an enchantment"
 }

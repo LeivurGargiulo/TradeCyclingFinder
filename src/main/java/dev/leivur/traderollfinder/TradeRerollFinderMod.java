@@ -1,8 +1,13 @@
 package dev.leivur.traderollfinder;
 
+import dev.leivur.traderollfinder.gui.RerollButton;
+import dev.leivur.traderollfinder.mixin.AbstractContainerScreenAccessor;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,6 +27,20 @@ public class TradeRerollFinderMod implements ClientModInitializer {
 
         Commands.registerCommands();
         ClientTickEvents.END_CLIENT_TICK.register(client -> RerollFinder.tick());
+
+        // Chat can't be opened while a merchant screen is open, so this is
+        // the only way to reach the mod's controls while actually trading.
+        ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
+            if (!(screen instanceof MerchantScreen merchantScreen)) {
+                return;
+            }
+            if (!(screen instanceof AbstractContainerScreenAccessor accessor)) {
+                return;
+            }
+            int x = accessor.getLeftPos() - RerollButton.WIDTH - 4;
+            int y = accessor.getTopPos() + 4;
+            Screens.getWidgets(screen).add(new RerollButton(x, y, merchantScreen));
+        });
 
         LOGGER.info("Trade Reroll Finder initialized.");
     }

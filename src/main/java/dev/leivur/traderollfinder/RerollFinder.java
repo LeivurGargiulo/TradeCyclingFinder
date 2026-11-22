@@ -26,7 +26,9 @@ import net.minecraft.world.item.trading.MerchantOffers;
  * offers. That packet is only honoured by the server while a merchant
  * screen is open and the trader has 0 XP banked, exactly like clicking
  * Trade Cycling's own cycle button - this mod just clicks that button
- * automatically, over and over, and inspects the result.
+ * automatically, over and over (with a small cooldown so it doesn't spam
+ * the server harder than a human mashing a button would), and inspects
+ * the result.
  */
 public class RerollFinder {
 
@@ -39,8 +41,9 @@ public class RerollFinder {
     public static int tries = 0;
     public static int matchedSlot = -1;
 
-    private static int waitTicks = 0;
-    private static final int TICKS_TO_WAIT_FOR_OFFERS = 2;
+    /** Minimum time between two reroll packets, so we don't instant-spam the server. */
+    private static final long REROLL_COOLDOWN_MS = 250L;
+    private static long lastRerollAtMs = 0L;
 
     public static boolean start(Holder<Enchantment> enchantment, int level, int maxBookPrice) {
         LocalPlayer player = Minecraft.getInstance().player;
@@ -58,6 +61,7 @@ public class RerollFinder {
         maxPrice = maxBookPrice;
         tries = 0;
         matchedSlot = -1;
+        lastRerollAtMs = 0L;
         state = RerollState.SEARCHING;
 
         HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.GREEN,
@@ -75,8 +79,11 @@ public class RerollFinder {
         }
         state = RerollState.IDLE;
         targetEnchantment = null;
-        waitTicks = 0;
         Minecraft.getInstance().gui.hud.setOverlayMessage(Component.empty(), false);
+    }
+
+    public static boolean isSearching() {
+        return state != RerollState.IDLE;
     }
 
     public static void tick() {
@@ -98,20 +105,14 @@ public class RerollFinder {
         HudUtils.overlayMessage(HudUtils.textTranslatable(ChatFormatting.GRAY,
                 "trade_reroll_finder.actionbar.status", tries), false);
 
-        if (state == RerollState.WAITING_FOR_OFFERS) {
-            waitTicks++;
-            if (waitTicks < TICKS_TO_WAIT_FOR_OFFERS) {
-                return;
-            }
-            waitTicks = 0;
-            state = RerollState.SEARCHING;
-        }
-
-        if (state != RerollState.SEARCHING) {
+        if (checkOffers(menu)) {
             return;
         }
 
-        if (checkOffers(menu)) {
+        long now = System.currentTimeMillis();
+        if (now - lastRerollAtMs < REROLL_COOLDOWN_MS) {
+            // Still cooling down from the last reroll packet - the server
+            // hasn't necessarily even answered yet, let it catch up.
             return;
         }
 
@@ -125,7 +126,7 @@ public class RerollFinder {
 
         ClientPlayNetworking.send(new CycleTradesPacket());
         tries++;
-        state = RerollState.WAITING_FOR_OFFERS;
+        lastRerollAtMs = now;
     }
 
     public static boolean canCycle(MerchantMenu menu) {
@@ -144,6 +145,9 @@ public class RerollFinder {
         for (int i = 0; i < offers.size(); i++) {
             MerchantOffer offer = offers.get(i);
             if (offer.isOutOfStock()) {
+                continue;
+            }
+            if (maxPrice > 0 && offer.getCostA().getCount() > maxPrice) {
                 continue;
             }
             if (matches(offer.getResult())) {

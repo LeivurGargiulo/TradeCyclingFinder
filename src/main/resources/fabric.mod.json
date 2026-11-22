@@ -17,6 +17,9 @@
       "dev.leivur.traderollfinder.TradeRerollFinderMod"
     ]
   },
+  "mixins": [
+    "trade_reroll_finder.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.19.3",
     "fabric-api": "*",
