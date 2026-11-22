@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "trade_reroll_finder",
+  "version": "${version}",
+  "name": "Trade Reroll Finder",
+  "description": "Automatically rerolls a merchant's trades (via Trade Cycling) until a chosen enchantment and level shows up.",
+  "authors": [
+    "Lei"
+  ],
+  "contact": {
+    "sources": "https://github.com/leivur/trade-reroll-finder"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.leivur.traderollfinder.TradeRerollFinderMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "fabric-api": "*",
+    "minecraft": "26.3.x",
+    "trade_cycling": ">=${trade_cycling_version}"
+  }
+}

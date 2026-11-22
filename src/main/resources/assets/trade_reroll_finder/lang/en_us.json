@@ -1,0 +1,12 @@
+{
+  "commands.trade_reroll_finder.start.no-trade-open": "You need to have a trade menu open to start searching.",
+  "commands.trade_reroll_finder.start.success": "Searching for %s %s...",
+  "commands.trade_reroll_finder.stop.success": "Stopped searching.",
+  "commands.trade_reroll_finder.stop.screen-closed": "Trade menu was closed, search stopped.",
+  "commands.trade_reroll_finder.cannot-cycle": "Can't reroll this trade right now (trader has banked XP or has no job site). Search stopped.",
+  "commands.trade_reroll_finder.found": "Found %s %s in slot %s after %s rerolls!",
+  "commands.trade_reroll_finder.status.idle": "Not searching.",
+  "commands.trade_reroll_finder.status.searching": "Searching for %s %s (%s rerolls so far)",
+  "trade_reroll_finder.actionbar.status": "Rerolling trades... (%s tries)",
+  "trade_reroll_finder.actionbar.found": "Found it!"
+}
