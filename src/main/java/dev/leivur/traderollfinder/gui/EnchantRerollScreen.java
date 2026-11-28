@@ -27,7 +27,7 @@ public class EnchantRerollScreen extends Screen {
     private Button stopButton;
 
     public EnchantRerollScreen(Screen parent) {
-        super(Component.translatable("gui.trade_reroll_finder.title"));
+        super(Component.translatable("gui.trade_cycling_finder.title"));
         this.parent = parent;
     }
 
@@ -48,15 +48,15 @@ public class EnchantRerollScreen extends Screen {
         int startMaxPrice = RerollFinder.targetEnchantment != null ? RerollFinder.maxPrice : 64;
 
         this.addRenderableWidget(new net.minecraft.client.gui.components.StringWidget(listX, fieldsY, 70, 14,
-                Component.translatable("gui.trade_reroll_finder.level"), this.font));
-        levelField = new EditBox(this.font, listX + 72, fieldsY - 2, 30, 16, Component.translatable("gui.trade_reroll_finder.level"));
+                Component.translatable("gui.trade_cycling_finder.level"), this.font));
+        levelField = new EditBox(this.font, listX + 72, fieldsY - 2, 30, 16, Component.translatable("gui.trade_cycling_finder.level"));
         levelField.setMaxLength(2);
         levelField.setValue(String.valueOf(startLevel));
         this.addRenderableWidget(levelField);
 
         this.addRenderableWidget(new net.minecraft.client.gui.components.StringWidget(listX + 112, fieldsY, 90, 14,
-                Component.translatable("gui.trade_reroll_finder.max-price"), this.font));
-        maxPriceField = new EditBox(this.font, listX + 195, fieldsY - 2, 25, 16, Component.translatable("gui.trade_reroll_finder.max-price"));
+                Component.translatable("gui.trade_cycling_finder.max-price"), this.font));
+        maxPriceField = new EditBox(this.font, listX + 195, fieldsY - 2, 25, 16, Component.translatable("gui.trade_cycling_finder.max-price"));
         maxPriceField.setMaxLength(2);
         maxPriceField.setValue(String.valueOf(startMaxPrice));
         this.addRenderableWidget(maxPriceField);
@@ -64,11 +64,11 @@ public class EnchantRerollScreen extends Screen {
         int buttonY = this.height - 30;
         int buttonWidth = (listWidth - 10) / 2;
 
-        startButton = this.addRenderableWidget(Button.builder(Component.translatable("gui.trade_reroll_finder.start").withStyle(ChatFormatting.GREEN), b -> onStart())
+        startButton = this.addRenderableWidget(Button.builder(Component.translatable("gui.trade_cycling_finder.start").withStyle(ChatFormatting.GREEN), b -> onStart())
                 .bounds(listX, buttonY, buttonWidth, 20)
                 .build());
 
-        stopButton = this.addRenderableWidget(Button.builder(Component.translatable("gui.trade_reroll_finder.stop").withStyle(ChatFormatting.RED), b -> {
+        stopButton = this.addRenderableWidget(Button.builder(Component.translatable("gui.trade_cycling_finder.stop").withStyle(ChatFormatting.RED), b -> {
                     RerollFinder.stop();
                     if (this.minecraft != null) {
                         this.minecraft.setScreenAndShow(parent);

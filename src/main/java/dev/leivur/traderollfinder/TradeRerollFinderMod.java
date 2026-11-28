@@ -13,8 +13,8 @@ import org.slf4j.LoggerFactory;
 
 public class TradeRerollFinderMod implements ClientModInitializer {
 
-    public static final String MOD_ID = "trade_reroll_finder";
-    public static final Logger LOGGER = LoggerFactory.getLogger("trade_reroll_finder");
+    public static final String MOD_ID = "trade_cycling_finder";
+    public static final Logger LOGGER = LoggerFactory.getLogger("trade_cycling_finder");
 
     @Override
     public void onInitializeClient() {

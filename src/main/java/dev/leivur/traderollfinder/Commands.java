@@ -60,10 +60,10 @@ public class Commands {
 
     private static Component statusMessage() {
         if (RerollFinder.state == RerollState.IDLE || RerollFinder.targetEnchantment == null) {
-            return Component.translatable("commands.trade_reroll_finder.status.idle")
+            return Component.translatable("commands.trade_cycling_finder.status.idle")
                     .withStyle(style -> style.withColor(TextColor.fromLegacyFormat(ChatFormatting.GRAY)));
         }
-        return Component.translatable("commands.trade_reroll_finder.status.searching",
+        return Component.translatable("commands.trade_cycling_finder.status.searching",
                         RerollFinder.targetEnchantment.value().description().getString(),
                         RerollFinder.targetLevel, RerollFinder.tries)
                 .withStyle(style -> style.withColor(TextColor.fromLegacyFormat(ChatFormatting.YELLOW)));

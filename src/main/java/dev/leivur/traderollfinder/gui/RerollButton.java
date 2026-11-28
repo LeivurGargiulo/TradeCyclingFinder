@@ -33,10 +33,10 @@ public class RerollButton extends AbstractButton {
     private void refreshState() {
         if (RerollFinder.isSearching()) {
             setMessage(Component.literal("X").withStyle(ChatFormatting.RED));
-            tooltipText = Component.translatable("gui.trade_reroll_finder.button.stop");
+            tooltipText = Component.translatable("gui.trade_cycling_finder.button.stop");
         } else {
             setMessage(Component.literal("?").withStyle(ChatFormatting.AQUA));
-            tooltipText = Component.translatable("gui.trade_reroll_finder.button.open");
+            tooltipText = Component.translatable("gui.trade_cycling_finder.button.open");
         }
     }
 
