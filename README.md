@@ -1,10 +1,28 @@
 # Trade Reroll Finder
 
-Fabric mod for Minecraft 26.3 (Java 25). Automatically rerolls a merchant's
-trades until a chosen enchantment + level shows up in one of the offers -
-the same end goal as [LibrarianTradeFinder](https://github.com/Greeenman999/LibrarianTradeFinder),
-but the reroll itself is driven by [Trade Cycling](https://github.com/henkelmax/trade-cycling)
-instead of the lectern break/place trick.
+Automatically rerolls a villager's trades until a chosen enchantment and level
+shows up. A client-side Fabric mod for Minecraft 26.3 (Java 25).
+
+> **Fork / improvement of [Trade Cycling](https://github.com/henkelmax/trade-cycling).**
+> Trade Cycling lets you refresh a villager's trades for free, one click at a
+> time. Trade Reroll Finder builds on that: it drives Trade Cycling's reroll
+> packet automatically and stops when the offer you want appears, so you no
+> longer have to mash the cycle button and read every offer yourself.
+> It does not bundle or copy Trade Cycling's code. It requires Trade Cycling
+> to be installed and uses its network packet.
+
+Same end goal as [LibrarianTradeFinder](https://github.com/Greeenman999/LibrarianTradeFinder),
+but the reroll is done through Trade Cycling instead of the lectern
+break/place trick.
+
+## What it adds over Trade Cycling
+
+- Automatic repeated rerolling instead of one manual click per reroll
+- Search for a specific enchantment, minimum level, and max emerald price
+- In-trade-screen button and enchantment picker, plus `/trf` commands
+- Stops on a match with a chat message and sound, and on closing the screen
+  or when the trader can no longer be cycled for free
+- 250ms cooldown between rerolls
 
 ## How it works
 
@@ -86,3 +104,13 @@ since Trade Cycling already provides the server logic):
   LibrarianTradeFinder-style but simplified to a single target at a time.
 - `gui/EnchantmentSelectList` - scrollable, clickable list of every
   registered enchantment backing that screen.
+
+## Credits and license
+
+- [Trade Cycling](https://github.com/henkelmax/trade-cycling) by Max Henkel:
+  the upstream project this mod extends, and a required dependency.
+- [LibrarianTradeFinder](https://github.com/Greeenman999/LibrarianTradeFinder)
+  by Greeenman999: inspiration for the enchantment search workflow.
+
+Trade Reroll Finder's own code is released under the [MIT License](LICENSE).
+Trade Cycling is a separate project under its own terms.
