@@ -10,6 +10,7 @@
   "trade_cycling_finder.actionbar.status": "Rerolling trades... (%s tries)",
   "trade_cycling_finder.actionbar.found": "Found it!",
   "gui.trade_cycling_finder.title": "Trade Reroll Finder",
+  "gui.trade_cycling_finder.search": "Search enchantments...",
   "gui.trade_cycling_finder.level": "Level:",
   "gui.trade_cycling_finder.max-price": "Max price:",
   "gui.trade_cycling_finder.start": "Start search",

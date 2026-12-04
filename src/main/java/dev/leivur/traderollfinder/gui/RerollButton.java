@@ -52,7 +52,8 @@ public class RerollButton extends AbstractButton {
     @Override
     public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
         refreshState();
-        int bg = RerollFinder.isSearching() ? 0xC0552222 : 0xC0225533;
+        var palette = dev.leivur.ui.theme.ThemeRegistry.current().palette();
+        int bg = (RerollFinder.isSearching() ? palette.negative() : palette.positive()) & 0x00FFFFFF | 0x60000000;
         guiGraphics.fill(getX(), getY(), getX() + WIDTH, getY() + HEIGHT, bg);
         guiGraphics.centeredText(Minecraft.getInstance().font, getMessage(),
                 getX() + WIDTH / 2, getY() + (HEIGHT - 8) / 2, 0xFFFFFFFF);

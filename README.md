@@ -39,7 +39,7 @@ enchanted book you asked for. No lectern breaking, no axe durability loss,
 no villager teleporting - just the vanilla trade GUI, rerolled as fast as
 the server reasonably allows.
 
-**Trade Cycling is a hard dependency** - install both mods. Works for any
+**Trade Cycling and [LeivurUI](https://github.com/LeivurGargiulo/LeivurUI) (0.1.8 or newer) are hard dependencies** - install all three. Works for any
 villager profession, not just librarians (whatever trade slot can hold the
 enchanted book you're after).
 

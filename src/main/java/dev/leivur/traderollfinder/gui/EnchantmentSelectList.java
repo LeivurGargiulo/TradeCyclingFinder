@@ -1,77 +1,81 @@
 package dev.leivur.traderollfinder.gui;
 
-import net.minecraft.client.Minecraft;
+import dev.leivur.ui.layout.Rect;
+import dev.leivur.ui.logic.Paginator;
+import dev.leivur.ui.logic.Scroller;
+import dev.leivur.ui.theme.Palette;
+import dev.leivur.ui.widget.RowsWidget;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractSelectionList;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.enchantment.Enchantment;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
 
 /**
- * Plain scrollable list of every enchantment in the registry, click a row
- * to select it as the reroll target (actual level/price are chosen with
- * the fields underneath the list in {@link EnchantRerollScreen}).
+ * Scrollable, searchable list of every enchantment in the registry (LeivurUI rows: scrollbar, keyboard, narration).
+ * Click a row, or move with the arrow keys and press Enter, to select it as the reroll target; the level and price are
+ * chosen with the fields underneath the list in {@link EnchantRerollScreen}.
  */
-public class EnchantmentSelectList extends AbstractSelectionList<EnchantmentSelectList.Entry> {
+public class EnchantmentSelectList extends RowsWidget<Holder<Enchantment>> {
+    private final List<Holder<Enchantment>> all;
+    private @Nullable Holder<Enchantment> selected;
 
-    public EnchantmentSelectList(Minecraft client, Registry<Enchantment> registry, int x, int y, int width, int height, int itemHeight, Holder<Enchantment> preSelected) {
-        super(client, width, height, y, itemHeight);
-        setX(x);
-
-        Entry toSelect = null;
-        var sorted = registry.stream()
+    public EnchantmentSelectList(Registry<Enchantment> registry, int x, int y, int width, int height,
+                                 @Nullable Holder<Enchantment> preSelected) {
+        super(x, y, width, height, 16, false, new Scroller(), new Paginator());
+        this.all = registry.stream()
                 .sorted(Comparator.comparing(e -> e.description().getString(), String.CASE_INSENSITIVE_ORDER))
+                .map(registry::wrapAsHolder)
                 .toList();
-        for (Enchantment enchantment : sorted) {
-            Holder<Enchantment> holder = registry.wrapAsHolder(enchantment);
-            Entry entry = new Entry(holder);
-            addEntry(entry);
-            if (preSelected != null && holder.value() == preSelected.value()) {
-                toSelect = entry;
+        if (preSelected != null) {
+            for (Holder<Enchantment> h : all) {
+                if (h.value() == preSelected.value()) selected = h;
             }
         }
-        if (toSelect != null) {
-            setSelected(toSelect);
-        }
+        filter("");
+    }
+
+    /** Shows only the enchantments whose name contains {@code query}. The selection is kept even when filtered out. */
+    public void filter(String query) {
+        String q = query.strip().toLowerCase(Locale.ROOT);
+        setRows(q.isEmpty() ? all : all.stream()
+                .filter(h -> h.value().description().getString().toLowerCase(Locale.ROOT).contains(q))
+                .toList());
+    }
+
+    public @Nullable Holder<Enchantment> selected() {
+        return selected;
     }
 
     @Override
-    protected void updateWidgetNarration(NarrationElementOutput builder) {
+    protected void renderRow(GuiGraphicsExtractor g, Font font, Holder<Enchantment> row, Rect r, boolean hovered,
+                             boolean cursor, Palette p) {
+        boolean sel = row == selected;
+        if (sel) g.fill(r.x(), r.y(), r.right(), r.bottom(), p.rowSelected());
+        else if (hovered || cursor) g.fill(r.x(), r.y(), r.right(), r.bottom(), (p.rowHover() & 0x00FFFFFF) | 0x40000000);
+        g.text(font, row.value().description(), r.x() + 4, r.y() + (r.h() - font.lineHeight) / 2,
+                sel ? p.warning() : p.text());
     }
 
-    public class Entry extends AbstractSelectionList.Entry<Entry> {
+    @Override
+    protected void clickRow(int index, Holder<Enchantment> row, Rect r, MouseButtonEvent event) {
+        selected = row;
+    }
 
-        public final Holder<Enchantment> enchantment;
+    @Override
+    protected void activate(Holder<Enchantment> row) {
+        selected = row;
+    }
 
-        public Entry(Holder<Enchantment> enchantment) {
-            this.enchantment = enchantment;
-        }
-
-        @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
-            boolean selected = EnchantmentSelectList.this.getSelected() == this;
-            int x = this.getX();
-            int y = this.getY();
-            int width = this.getWidth();
-            int height = this.getHeight();
-
-            if (selected) {
-                context.fill(x, y, x + width, y + height, 0x803377FF);
-            } else if (hovered) {
-                context.fill(x, y, x + width, y + height, 0x40FFFFFF);
-            }
-
-            context.text(Minecraft.getInstance().font, enchantment.value().description(), x + 4, y + (height - 8) / 2,
-                    selected ? 0xFFFFFF55 : 0xFFFFFFFF);
-        }
-
-        @Override
-        public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent click, boolean doubled) {
-            EnchantmentSelectList.this.setSelected(this);
-            return true;
-        }
+    @Override
+    protected Component describe(Holder<Enchantment> row) {
+        return row.value().description();
     }
 }

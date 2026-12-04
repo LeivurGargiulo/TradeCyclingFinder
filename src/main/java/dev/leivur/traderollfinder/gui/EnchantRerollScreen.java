@@ -5,6 +5,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import dev.leivur.ui.screen.LeivurScreen;
+import dev.leivur.ui.widget.SearchBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -17,9 +19,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
  * chat box (which can't be opened at all while a merchant screen is open).
  * Opened from the small button Trade Reroll Finder adds to the trade GUI.
  */
-public class EnchantRerollScreen extends Screen {
+public class EnchantRerollScreen extends LeivurScreen {
 
-    private final Screen parent;
     private EnchantmentSelectList list;
     private EditBox levelField;
     private EditBox maxPriceField;
@@ -27,8 +28,7 @@ public class EnchantRerollScreen extends Screen {
     private Button stopButton;
 
     public EnchantRerollScreen(Screen parent) {
-        super(Component.translatable("gui.trade_cycling_finder.title"));
-        this.parent = parent;
+        super(Component.translatable("gui.trade_cycling_finder.title"), parent);
     }
 
     @Override
@@ -37,10 +37,12 @@ public class EnchantRerollScreen extends Screen {
 
         int listWidth = Math.min(220, this.width - 20);
         int listX = (this.width - listWidth) / 2;
-        int listTop = 28;
+        int listTop = 50;
         int listBottom = this.height - 64;
 
-        list = new EnchantmentSelectList(this.minecraft, registry, listX, listTop, listWidth, listBottom - listTop, 16, RerollFinder.targetEnchantment);
+        list = new EnchantmentSelectList(registry, listX, listTop, listWidth, Math.max(32, listBottom - listTop), RerollFinder.targetEnchantment);
+        this.addRenderableWidget(new SearchBox(this.font, listX, 28, listWidth, 18,
+                Component.translatable("gui.trade_cycling_finder.search"), "", list::filter));
         this.addRenderableWidget(list);
 
         int fieldsY = this.height - 54;
@@ -70,9 +72,7 @@ public class EnchantRerollScreen extends Screen {
 
         stopButton = this.addRenderableWidget(Button.builder(Component.translatable("gui.trade_cycling_finder.stop").withStyle(ChatFormatting.RED), b -> {
                     RerollFinder.stop();
-                    if (this.minecraft != null) {
-                        this.minecraft.setScreenAndShow(parent);
-                    }
+                    onClose();
                 })
                 .bounds(listX + buttonWidth + 10, buttonY, buttonWidth, 20)
                 .build());
@@ -81,15 +81,15 @@ public class EnchantRerollScreen extends Screen {
     }
 
     private void onStart() {
-        if (list.getSelected() == null) {
+        Holder<Enchantment> enchantment = list.selected();
+        if (enchantment == null) {
             return;
         }
-        Holder<Enchantment> enchantment = list.getSelected().enchantment;
         int level = parseIntOr(levelField.getValue(), enchantment.value().getMaxLevel());
         int maxPrice = parseIntOr(maxPriceField.getValue(), 64);
 
-        if (RerollFinder.start(enchantment, level, maxPrice) && this.minecraft != null) {
-            this.minecraft.setScreenAndShow(parent);
+        if (RerollFinder.start(enchantment, level, maxPrice)) {
+            onClose();
         }
     }
 
@@ -98,13 +98,6 @@ public class EnchantRerollScreen extends Screen {
             return Integer.parseInt(s.trim());
         } catch (NumberFormatException e) {
             return fallback;
-        }
-    }
-
-    @Override
-    public void onClose() {
-        if (this.minecraft != null) {
-            this.minecraft.setScreenAndShow(parent);
         }
     }
 

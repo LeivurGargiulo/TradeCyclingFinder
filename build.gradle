@@ -31,6 +31,10 @@ dependencies {
     // We drive that packet automatically instead of reimplementing trade
     // regeneration ourselves (e.g. via the lectern break/place trick).
     implementation "maven.modrinth:trade-cycling:${project.trade_cycling_version}"
+
+    // LeivurUI: the jar lives in libs/ (gitignored, never committed)
+    compileOnly files("libs/leivurui-${project.leivurui_version}+26.3.jar")
+    runtimeOnly files("libs/leivurui-${project.leivurui_version}+26.3.jar")
 }
 
 processResources {

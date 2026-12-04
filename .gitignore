@@ -5,3 +5,6 @@ build/
 out/
 run/
 classes/
+
+# LeivurUI jar (distributed separately, never committed)
+/libs/leivurui-*.jar
