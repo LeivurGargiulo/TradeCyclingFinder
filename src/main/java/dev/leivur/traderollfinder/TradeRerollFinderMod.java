@@ -37,9 +37,11 @@ public class TradeRerollFinderMod implements ClientModInitializer {
             if (!(screen instanceof AbstractContainerScreenAccessor accessor)) {
                 return;
             }
-            int x = accessor.getLeftPos() - RerollButton.WIDTH - 4;
-            int y = accessor.getTopPos() + 4;
-            Screens.getWidgets(screen).add(new RerollButton(x, y, merchantScreen));
+            // The player can hide or drag it (Mod Menu, LeivurUI, "Screen buttons").
+            dev.leivur.ui.overlay.ScreenButtons.add(screen, "traderollfinder:reroll",
+                    net.minecraft.network.chat.Component.literal("Trade Reroll Finder"),
+                    new RerollButton(0, 0, merchantScreen),
+                    () -> new int[]{accessor.getLeftPos() - RerollButton.WIDTH - 4, accessor.getTopPos() + 4});
         });
 
         LOGGER.info("Trade Reroll Finder initialized.");
