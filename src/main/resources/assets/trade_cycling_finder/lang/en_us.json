@@ -16,5 +16,6 @@
   "gui.trade_cycling_finder.start": "Start search",
   "gui.trade_cycling_finder.stop": "Stop",
   "gui.trade_cycling_finder.button.stop": "Stop rerolling",
-  "gui.trade_cycling_finder.button.open": "Search for an enchantment"
+  "gui.trade_cycling_finder.button.open": "Search for an enchantment",
+  "gui.trade_cycling_finder.screen_button": "Trade Reroll Finder"
 }

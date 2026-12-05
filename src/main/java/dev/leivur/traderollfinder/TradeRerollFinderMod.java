@@ -39,7 +39,7 @@ public class TradeRerollFinderMod implements ClientModInitializer {
             }
             // The player can hide or drag it (Mod Menu, LeivurUI, "Screen buttons").
             dev.leivur.ui.overlay.ScreenButtons.add(screen, "traderollfinder:reroll",
-                    net.minecraft.network.chat.Component.literal("Trade Reroll Finder"),
+                    net.minecraft.network.chat.Component.translatable("gui.trade_cycling_finder.screen_button"),
                     new RerollButton(0, 0, merchantScreen),
                     () -> new int[]{accessor.getLeftPos() - RerollButton.WIDTH - 4, accessor.getTopPos() + 4});
         });
