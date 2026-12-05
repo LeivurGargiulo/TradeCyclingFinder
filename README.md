@@ -1,5 +1,9 @@
 # Trade Reroll Finder
 
+![Trade Reroll Finder](docs/thumbnail.png)
+
+**Report issues to:** https://github.com/LeivurGargiulo/TradeCyclingFinder/issues
+
 Automatically rerolls a villager's trades until a chosen enchantment and level
 shows up. A client-side Fabric mod for Minecraft 26.3 (Java 25).
 

@@ -3,13 +3,16 @@
   "id": "trade_cycling_finder",
   "version": "${version}",
   "name": "Trade Reroll Finder",
-  "description": "Automatically rerolls a merchant's trades (via Trade Cycling) until a chosen enchantment and level shows up.",
+  "description": "Automatically rerolls a merchant's trades (via Trade Cycling) until a chosen enchantment and level shows up.\n\nReport issues to: https://github.com/LeivurGargiulo/TradeCyclingFinder/issues",
   "authors": [
-    "Leivur Gargiulo"
+    "LeivurGargiulo"
   ],
   "contact": {
-    "sources": "https://github.com/LeivurGargiulo/trade-cycling-finder"
+    "homepage": "https://github.com/LeivurGargiulo/TradeCyclingFinder",
+    "sources": "https://github.com/LeivurGargiulo/TradeCyclingFinder",
+    "issues": "https://github.com/LeivurGargiulo/TradeCyclingFinder/issues"
   },
+  "icon": "assets/trade_cycling_finder/icon.png",
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
